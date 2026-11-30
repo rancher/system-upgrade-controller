@@ -1,0 +1,80 @@
+# Patch SUSE Linux Enterprise Server 16 nodes one at a time, with drain.
+#
+# Select nodes by labelling them, for example from your patch management tool:
+#   kubectl label node <node> patch.suse.com/pending=true
+# The plan cordons and drains the node, installs the pending patches, restarts
+# services that still use deleted libraries and reboots only when zypper flags
+# a reboot (/run/reboot-needed). The script runs again after the reboot, finds
+# nothing to do and completes; the controller then uncordons the node and sets
+# patch.suse.com/pending=false. The reboot ends the first job pod, so the job
+# records one failed pod before the second pod completes.
+#
+# Do not select the same nodes from more than one OS patch plan: concurrent
+# zypper runs lock each other and one plan may uncordon the node while the
+# other is still rebooting it.
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: sles16-patch
+  namespace: system-upgrade
+type: Opaque
+stringData:
+  patch.sh: |
+    #!/bin/sh
+    set -u
+    tries=0
+    while [ "$tries" -lt 10 ]; do
+      tries=$((tries + 1))
+      zypper -n --non-interactive-include-reboot-patches patch
+      rc=$?
+      case $rc in
+        0|102) break ;;          # done (102: a reboot is needed)
+        103) continue ;;         # zypper updated itself, run again
+        7) sleep 30; continue ;; # zypp locked by another process
+        *) exit $rc ;;
+      esac
+    done
+    [ "$rc" -eq 0 ] || [ "$rc" -eq 102 ] || exit "$rc"
+    # restart services that still use deleted files, except the Kubernetes runtime
+    for s in $(zypper ps -sss 2>/dev/null); do
+      case "$s" in
+        rke2*|k3s*|containerd*|kubelet*|dbus*) ;;
+        *) systemctl try-restart "$s" ;;
+      esac
+    done
+    if [ -e /run/reboot-needed ]; then
+      echo "reboot needed, rebooting"
+      systemctl reboot
+      sleep 600
+    fi
+    echo "node patched, no reboot needed"
+---
+apiVersion: upgrade.cattle.io/v1
+kind: Plan
+metadata:
+  name: sles16-patch
+  namespace: system-upgrade
+spec:
+  concurrency: 1
+  # change the version to run the plan again on nodes that already completed it
+  version: "1"
+  jobActiveDeadlineSecs: 3600
+  nodeSelector:
+    matchExpressions:
+      - {key: node-role.kubernetes.io/control-plane, operator: DoesNotExist}
+      - {key: patch.suse.com/pending, operator: In, values: ["true"]}
+  postCompleteLabels:
+    patch.suse.com/pending: "false"
+  serviceAccountName: system-upgrade
+  secrets:
+    - name: sles16-patch
+      path: /host/run/system-upgrade/secrets/sles16-patch
+  drain:
+    ignoreDaemonSets: true
+    deleteEmptydirData: true
+    timeout: 15m
+  upgrade:
+    image: registry.suse.com/bci/bci-base:16.0
+    command: ["chroot", "/host"]
+    args: ["sh", "/run/system-upgrade/secrets/sles16-patch/patch.sh"]
