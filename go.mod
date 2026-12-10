@@ -1,6 +1,6 @@
 module github.com/rancher/system-upgrade-controller
 
-go 1.26.11
+go 1.27.0
 
 replace github.com/rancher/system-upgrade-controller/pkg/apis => ./pkg/apis
 
