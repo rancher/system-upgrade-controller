@@ -4,13 +4,13 @@ ARG BCI="registry.suse.com/bci/bci-base:16.1"
 FROM ${BCI} AS k3s
 ARG ARCH
 # renovate: datasource=github-release-attachments depName=k3s-io/k3s
-ARG K3S_VERSION="v1.37.2+k3s1"
-# renovate: datasource=github-release-attachments depName=k3s-io/k3s digestVersion=v1.37.1+k3s1
-ARG K3S_SUM_amd64="265b3ee6a3198ef14033c63ef46cbb32370d83795199fb6d1b01f21575eddbda"
-# renovate: datasource=github-release-attachments depName=k3s-io/k3s digestVersion=v1.37.1+k3s1
-ARG K3S_SUM_arm64="a779ccf1e5e2e33a62f5a29c2f1c0bbf99431e100579d4c10f0aa0742a6aa84b"
-# renovate: datasource=github-release-attachments depName=k3s-io/k3s digestVersion=v1.37.1+k3s1
-ARG K3S_SUM_arm="183a5e5cadee7ccfc192bb0e2633bbf1f4a1b16025e6a8e6620fc537cc2d3d9c"
+ARG K3S_VERSION="v1.37.3+k3s1"
+# renovate: datasource=github-release-attachments depName=k3s-io/k3s digestVersion=v1.37.3+k3s1
+ARG K3S_SUM_amd64="08ff1663d3e1aa392785c3d8928a33b296ccb6753037e00b490ce35a9810ec3c"
+# renovate: datasource=github-release-attachments depName=k3s-io/k3s digestVersion=v1.37.3+k3s1
+ARG K3S_SUM_arm64="7bbdc4f00188922273a26ab6309a9faa5ae197bd9665a2c30f9449a51693af84"
+# renovate: datasource=github-release-attachments depName=k3s-io/k3s digestVersion=v1.37.3+k3s1
+ARG K3S_SUM_arm="ee9e2f3d8f9dbb854e69454043c83074978e976926eb8228122686911e9f22e6"
 RUN set -x \
    && zypper -n in \
    ca-certificates \

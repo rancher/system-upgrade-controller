@@ -5,8 +5,8 @@ go 1.26.12
 require (
 	github.com/kubereboot/kured v1.13.1
 	github.com/sirupsen/logrus v1.10.2
-	k8s.io/api v0.37.2
-	k8s.io/apimachinery v0.37.2
+	k8s.io/api v0.37.3
+	k8s.io/apimachinery v0.37.3
 )
 
 require (
