@@ -2,11 +2,11 @@
 set -euo pipefail
 
 # renovate: datasource=github-release-attachments depName=golangci/golangci-lint
-GOLANGCI_LINT_VERSION="v2.12.1"
-# renovate: datasource=github-release-attachments depName=golangci/golangci-lint digestVersion=v2.12.1
-GOLANGCI_LINT_SUM_amd64="82c7932d9aa10c34e22ef56961ac5aad71d4a14806a1a31b06931add2688b368"
-# renovate: datasource=github-release-attachments depName=golangci/golangci-lint digestVersion=v2.12.1
-GOLANGCI_LINT_SUM_arm64="23c8e14f42b288d11d46ef52c622e2481d92901edfb263c2cf10875f38d386c4"
+GOLANGCI_LINT_VERSION="v2.16.0"
+# renovate: datasource=github-release-attachments depName=golangci/golangci-lint digestVersion=v2.16.0
+GOLANGCI_LINT_SUM_amd64="9bb2f6f4a1d527a30f4dbf185efcb6435e86578f3bef62eb0a476467ca15e758"
+# renovate: datasource=github-release-attachments depName=golangci/golangci-lint digestVersion=v2.16.0
+GOLANGCI_LINT_SUM_arm64="528fd13315d32c624407cbd1f8e0193cbb469c3911ff5c998fbc5a40091e1066"
 # renovate: datasource=github-release-attachments depName=kubernetes-sigs/kustomize
 KUSTOMIZE_VERSION="v5.6.0"
 # renovate: datasource=github-release-attachments depName=kubernetes-sigs/kustomize digestVersion=v5.6.0
