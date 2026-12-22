@@ -1,6 +1,6 @@
 module github.com/rancher/system-upgrade-controller/pkg/apis
 
-go 1.27.0
+go 1.27.5
 
 require (
 	github.com/kubereboot/kured v1.13.1

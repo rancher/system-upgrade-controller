@@ -16,9 +16,16 @@ func main() {
 				Types: []interface{}{
 					v1.Plan{},
 				},
-				GenerateTypes:   true,
-				GenerateClients: true,
-				GenerateOpenAPI: true,
+				GenerateTypes:           true,
+				GenerateClients:         true,
+				GenerateOpenAPI:         true,
+				OpenAPIModelPackageName: "com.github.rancher.system-upgrade-controller.pkg.apis.upgrade.cattle.io.v1",
+				OpenAPIDependencies: []string{
+					"k8s.io/api/core/v1",
+					"k8s.io/apimachinery/pkg/api/resource",
+					"k8s.io/apimachinery/pkg/apis/meta/v1",
+					"k8s.io/apimachinery/pkg/util/intstr",
+				},
 			},
 		},
 	})

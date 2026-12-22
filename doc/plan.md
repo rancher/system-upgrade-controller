@@ -28,7 +28,7 @@ _Appears in:_
 | `image` _string_ | Image name. If the tag is omitted, the value from .status.latestVersion will be used. |  | Required: \{\} <br /> |
 | `command` _string array_ |  |  |  |
 | `args` _string array_ |  |  |  |
-| `envs` _[EnvVar](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.32/#envvar-v1-core) array_ |  |  |  |
+| `envs` _[EnvVar](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.32/#envvar-v1-core) array_ | Go field is named Envs to match its JSON name "envs" (names_match API rule); the wire format is unchanged. |  |  |
 | `envFrom` _[EnvFromSource](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.32/#envfromsource-v1-core) array_ |  |  |  |
 | `volumes` _[VolumeSpec](#volumespec) array_ |  |  |  |
 | `securityContext` _[SecurityContext](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.32/#securitycontext-v1-core)_ |  |  |  |
@@ -107,10 +107,10 @@ _Appears in:_
 | --- | --- | --- | --- |
 | `type` _[PlanConditionType](#planconditiontype)_ | Type of plan condition. |  |  |
 | `status` _[ConditionStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.32/#conditionstatus-v1-core)_ | Status of the condition, one of True, False, Unknown. |  |  |
-| `lastUpdateTime` _string_ | The last time this condition was updated. |  |  |
-| `lastTransitionTime` _string_ | Last time the condition transitioned from one status to another. |  |  |
-| `reason` _string_ | The reason for the condition's last transition. |  |  |
-| `message` _string_ | Human-readable message indicating details about last transition. |  |  |
+| `lastUpdateTime` _string_ | The last time this condition was updated. |  | Optional: \{\} <br /> |
+| `lastTransitionTime` _string_ | Last time the condition transitioned from one status to another. |  | Optional: \{\} <br /> |
+| `reason` _string_ | The reason for the condition's last transition. |  | Optional: \{\} <br /> |
+| `message` _string_ | Human-readable message indicating details about last transition. |  | Optional: \{\} <br /> |
 
 
 #### PlanConditionType
@@ -174,7 +174,7 @@ _Appears in:_
 
 | Field | Description | Default | Validation |
 | --- | --- | --- | --- |
-| `conditions` _[PlanCondition](#plancondition) array_ | `LatestResolved` indicates that the latest version as per the spec has been determined.<br />`Validated` indicates that the plan spec has been validated.<br />`Complete` indicates that the latest version of the plan has completed on all selected nodes. If any Jobs for the Plan fail to complete, this condition will remain false, and the reason and message will reflect the source of the error. |  |  |
+| `conditions` _[PlanCondition](#plancondition) array_ | `LatestResolved` indicates that the latest version as per the spec has been determined.<br />`Validated` indicates that the plan spec has been validated.<br />`Complete` indicates that the latest version of the plan has completed on all selected nodes. If any Jobs for the Plan fail to complete, this condition will remain false, and the reason and message will reflect the source of the error. |  | Optional: \{\} <br /> |
 | `latestVersion` _string_ | The latest version, as resolved from .spec.version, or the channel server. |  |  |
 | `latestHash` _string_ | The hash of the most recently applied plan .spec. |  |  |
 | `applying` _string array_ | List of Node names that the Plan is currently being applied on. |  |  |
