@@ -57,6 +57,11 @@ func schema_pkg_apis_upgradecattleio_v1_ContainerSpec(ref common.ReferenceCallba
 						},
 					},
 					"command": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-type": "atomic",
+							},
+						},
 						SchemaProps: spec.SchemaProps{
 							Type: []string{"array"},
 							Items: &spec.SchemaOrArray{
@@ -70,6 +75,11 @@ func schema_pkg_apis_upgradecattleio_v1_ContainerSpec(ref common.ReferenceCallba
 						},
 					},
 					"args": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-type": "atomic",
+							},
+						},
 						SchemaProps: spec.SchemaProps{
 							Type: []string{"array"},
 							Items: &spec.SchemaOrArray{
@@ -83,8 +93,14 @@ func schema_pkg_apis_upgradecattleio_v1_ContainerSpec(ref common.ReferenceCallba
 						},
 					},
 					"envs": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-type": "atomic",
+							},
+						},
 						SchemaProps: spec.SchemaProps{
-							Type: []string{"array"},
+							Description: "Go field is named Envs to match its JSON name \"envs\" (names_match API rule); the wire format is unchanged.",
+							Type:        []string{"array"},
 							Items: &spec.SchemaOrArray{
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
@@ -95,6 +111,11 @@ func schema_pkg_apis_upgradecattleio_v1_ContainerSpec(ref common.ReferenceCallba
 						},
 					},
 					"envFrom": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-type": "atomic",
+							},
+						},
 						SchemaProps: spec.SchemaProps{
 							Type: []string{"array"},
 							Items: &spec.SchemaOrArray{
@@ -107,6 +128,11 @@ func schema_pkg_apis_upgradecattleio_v1_ContainerSpec(ref common.ReferenceCallba
 						},
 					},
 					"volumes": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-type": "atomic",
+							},
+						},
 						SchemaProps: spec.SchemaProps{
 							Type: []string{"array"},
 							Items: &spec.SchemaOrArray{
@@ -401,6 +427,11 @@ func schema_pkg_apis_upgradecattleio_v1_PlanSpec(ref common.ReferenceCallback) c
 						},
 					},
 					"secrets": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-type": "atomic",
+							},
+						},
 						SchemaProps: spec.SchemaProps{
 							Description: "Secrets to be mounted into the Job Pod.",
 							Type:        []string{"array"},
@@ -414,6 +445,11 @@ func schema_pkg_apis_upgradecattleio_v1_PlanSpec(ref common.ReferenceCallback) c
 						},
 					},
 					"tolerations": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-type": "atomic",
+							},
+						},
 						SchemaProps: spec.SchemaProps{
 							Description: "Specify which node taints should be tolerated by pods applying the upgrade. Anything specified here is appended to the default of: - `{key: node.kubernetes.io/unschedulable, effect: NoSchedule, operator: Exists}`",
 							Type:        []string{"array"},
@@ -465,6 +501,11 @@ func schema_pkg_apis_upgradecattleio_v1_PlanSpec(ref common.ReferenceCallback) c
 						},
 					},
 					"imagePullSecrets": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-type": "atomic",
+							},
+						},
 						SchemaProps: spec.SchemaProps{
 							Description: "Image Pull Secrets, used to pull images for the Job.",
 							Type:        []string{"array"},
@@ -559,6 +600,11 @@ func schema_pkg_apis_upgradecattleio_v1_PlanStatus(ref common.ReferenceCallback)
 						},
 					},
 					"applying": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-type": "atomic",
+							},
+						},
 						SchemaProps: spec.SchemaProps{
 							Description: "List of Node names that the Plan is currently being applied on.",
 							Type:        []string{"array"},
@@ -632,6 +678,11 @@ func schema_pkg_apis_upgradecattleio_v1_TimeWindowSpec(ref common.ReferenceCallb
 				Type:        []string{"object"},
 				Properties: map[string]spec.Schema{
 					"days": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-type": "atomic",
+							},
+						},
 						SchemaProps: spec.SchemaProps{
 							Description: "Days that this time window is valid for",
 							Type:        []string{"array"},

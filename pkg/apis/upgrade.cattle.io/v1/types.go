@@ -48,10 +48,12 @@ type PlanSpec struct {
 	// Providing a value for version will prevent polling/resolution of the channel if specified.
 	Version string `json:"version,omitempty"`
 	// Secrets to be mounted into the Job Pod.
+	// +listType=atomic
 	Secrets []SecretSpec `json:"secrets,omitempty"`
 	// Specify which node taints should be tolerated by pods applying the upgrade.
 	// Anything specified here is appended to the default of:
 	// - `{key: node.kubernetes.io/unschedulable, effect: NoSchedule, operator: Exists}`
+	// +listType=atomic
 	Tolerations []corev1.Toleration `json:"tolerations,omitempty"`
 	// Jobs for exclusive plans cannot be run alongside any other exclusive plan.
 	Exclusive bool `json:"exclusive,omitempty"`
@@ -69,6 +71,7 @@ type PlanSpec struct {
 	// Configuration for draining nodes prior to upgrade. If left unspecified, no drain will be performed.
 	Drain *DrainSpec `json:"drain,omitempty"`
 	// Image Pull Secrets, used to pull images for the Job.
+	// +listType=atomic
 	ImagePullSecrets []corev1.LocalObjectReference `json:"imagePullSecrets,omitempty"`
 	// Time after a Job for one Node is complete before a new Job will be created for the next Node.
 	PostCompleteDelay *metav1.Duration `json:"postCompleteDelay,omitempty"`
@@ -96,6 +99,7 @@ type PlanStatus struct {
 	// The hash of the most recently applied plan .spec.
 	LatestHash string `json:"latestHash,omitempty"`
 	// List of Node names that the Plan is currently being applied on.
+	// +listType=atomic
 	Applying []string `json:"applying,omitempty"`
 }
 
@@ -104,11 +108,17 @@ type PlanStatus struct {
 type ContainerSpec struct {
 	// Image name. If the tag is omitted, the value from .status.latestVersion will be used.
 	// +kubebuilder:validation:Required
-	Image           string                  `json:"image"`
-	Command         []string                `json:"command,omitempty"`
-	Args            []string                `json:"args,omitempty"`
-	Env             []corev1.EnvVar         `json:"envs,omitempty"`
-	EnvFrom         []corev1.EnvFromSource  `json:"envFrom,omitempty"`
+	Image string `json:"image"`
+	// +listType=atomic
+	Command []string `json:"command,omitempty"`
+	// +listType=atomic
+	Args []string `json:"args,omitempty"`
+	// Go field is named Envs to match its JSON name "envs" (names_match API rule); the wire format is unchanged.
+	// +listType=atomic
+	Envs []corev1.EnvVar `json:"envs,omitempty"`
+	// +listType=atomic
+	EnvFrom []corev1.EnvFromSource `json:"envFrom,omitempty"`
+	// +listType=atomic
 	Volumes         []VolumeSpec            `json:"volumes,omitempty"`
 	SecurityContext *corev1.SecurityContext `json:"securityContext,omitempty"`
 }
@@ -165,6 +175,7 @@ type Day string
 type TimeWindowSpec struct {
 	// Days that this time window is valid for
 	// +kubebuilder:validation:MinItems=1
+	// +listType=atomic
 	Days []Day `json:"days,omitempty"`
 	// Start of the time window.
 	StartTime string `json:"startTime,omitempty"`

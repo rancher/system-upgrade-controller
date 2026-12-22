@@ -118,7 +118,7 @@ func New(name string, spec upgradeapiv1.ContainerSpec, opt ...Option) corev1.Con
 					FieldPath: "metadata.uid",
 				},
 			},
-		}}, spec.Env...),
+		}}, spec.Envs...),
 		EnvFrom: spec.EnvFrom,
 	}
 
