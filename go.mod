@@ -11,17 +11,17 @@ require (
 	github.com/onsi/gomega v1.44.0
 	github.com/rancher/lasso v0.2.10
 	github.com/rancher/system-upgrade-controller/pkg/apis v0.0.0
-	github.com/rancher/wrangler/v3 v3.8.0-rc.3
+	github.com/rancher/wrangler/v3 v3.8.1
 	github.com/sirupsen/logrus v1.10.2
 	github.com/urfave/cli v1.22.17
-	k8s.io/api v0.37.3
-	k8s.io/apiextensions-apiserver v0.37.3
-	k8s.io/apimachinery v0.37.3
-	k8s.io/client-go v0.37.3
+	k8s.io/api v0.38.0
+	k8s.io/apiextensions-apiserver v0.38.0
+	k8s.io/apimachinery v0.38.0
+	k8s.io/client-go v0.38.0
 	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad
-	k8s.io/kubectl v0.37.3
-	k8s.io/kubernetes v1.37.3
-	k8s.io/pod-security-admission v0.37.3
+	k8s.io/kubectl v0.38.0
+	k8s.io/kubernetes v1.38.0
+	k8s.io/pod-security-admission v0.38.0
 	k8s.io/utils v0.0.0-20260626114624-be93311217bd
 	sigs.k8s.io/structured-merge-diff/v6 v6.4.2
 )
